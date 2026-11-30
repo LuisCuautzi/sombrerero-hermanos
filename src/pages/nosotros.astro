@@ -6,7 +6,7 @@ const pasos = SITE.nosotros.pasos.map((p, i) => ({ n: String(i + 1), ...p }));
 ---
 <Base titulo="Nosotros" descripcion={`Conoce la historia de ${SITE.nombre}, taller de talabartería artesanal.`}>
   <section class="contenedor max-w-3xl py-8 sm:py-12">
-    <h1 class="text-3xl font-bold sm:text-4xl">Nuestro taller</h1>
+    <h1 class="text-4xl sm:text-5xl">Nuestro taller</h1>
     <img src="/img/fustes-taller.webp" alt="Fustes forrados en acero terminados en el taller" class="mt-6 aspect-video w-full rounded-xl object-cover" />
     <div class="mt-6 space-y-4 text-lg text-cuero-700">
       {SITE.nosotros.parrafos.map((p) => <p>{p}</p>)}
@@ -15,7 +15,7 @@ const pasos = SITE.nosotros.pasos.map((p, i) => ({ n: String(i + 1), ...p }));
 
   <section class="bg-cuero-100 py-12 sm:py-16">
     <div class="contenedor">
-      <h2 class="text-2xl font-bold sm:text-3xl">Así trabajamos</h2>
+      <h2 class="text-3xl sm:text-4xl">Así trabajamos</h2>
       <ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {pasos.map((p) => (
           <li class="rounded-xl bg-white p-6 shadow-sm">
@@ -29,7 +29,7 @@ const pasos = SITE.nosotros.pasos.map((p, i) => ({ n: String(i + 1), ...p }));
   </section>
 
   <section class="contenedor max-w-3xl py-12">
-    <h2 class="text-2xl font-bold sm:text-3xl">Así se graba una pieza</h2>
+    <h2 class="text-3xl sm:text-4xl">Así se graba una pieza</h2>
     <p class="mt-2 text-cuero-700">Grabado a mano de la cabeza de un fuste, directo en el taller.</p>
     <video class="mt-6 w-full rounded-xl bg-black" src="/video/taller.mp4" poster="/img/artesano-trabajando.webp" controls playsinline preload="metadata"></video>
   </section>

@@ -1,0 +1,76 @@
+{
+  "eslogan": "Hand-engraved steel pieces",
+  "descripcion": "Steel-covered saddle trees, spurs, bits, belt buckles and stirrups, handmade and hand-engraved in our workshop in Puebla, Mexico.",
+  "heroTitulo": "Hand-engraved steel for real riders",
+  "heroTexto": "Steel-covered saddle trees, spurs, bits, buckles and stirrups, handmade and hand-engraved in our workshop in Mexico.",
+  "categorias": [
+    {
+      "id": "fustes",
+      "nombre": "Saddle trees"
+    },
+    {
+      "id": "espuelas",
+      "nombre": "Spurs"
+    },
+    {
+      "id": "frenos",
+      "nombre": "Bits"
+    },
+    {
+      "id": "hebillas",
+      "nombre": "Belt buckles"
+    },
+    {
+      "id": "estribos",
+      "nombre": "Stirrups"
+    },
+    {
+      "id": "otros",
+      "nombre": "Special pieces"
+    }
+  ],
+  "comoPedir": [
+    {
+      "titulo": "Tell us your idea",
+      "texto": "Send us a WhatsApp or email with the piece you want: name, initials, ranch brand or a reference photo."
+    },
+    {
+      "titulo": "We send you a quote",
+      "texto": "We tell you the price, delivery time and shipping cost to your city."
+    },
+    {
+      "titulo": "Place a deposit",
+      "texto": "With the deposit we start working on your piece in the workshop."
+    },
+    {
+      "titulo": "We make it and ship it",
+      "texto": "We hand-engrave your piece and ship it to you."
+    }
+  ],
+  "nosotros": [
+    "We work in steel. We make steel-covered saddle trees, spurs, bits, belt buckles and stirrups, and every piece is hand-engraved in our workshop in Amozoc, Puebla, Mexico.",
+    "Nothing is mass-produced: each design is drawn and engraved with a burin, line by line. That is why we can add your name, your initials, your ranch brand or any design you ask for."
+  ],
+  "preguntas": [
+    {
+      "p": "Do you ship to the United States?",
+      "r": "Write to us with your city and we will quote the shipping cost and delivery time to your address."
+    },
+    {
+      "p": "Can you engrave my name or ranch brand?",
+      "r": "Yes. Every piece is engraved by hand, so we can add your name, initials, ranch brand or the design you send us."
+    },
+    {
+      "p": "How long does a custom order take?",
+      "r": "It depends on the piece and the engraving. We give you a delivery date with your quote."
+    },
+    {
+      "p": "How do I pay?",
+      "r": "You place a deposit to start the work and pay the balance before shipping."
+    },
+    {
+      "p": "Do you speak English?",
+      "r": "Write to us in English by WhatsApp or email and we will get back to you."
+    }
+  ]
+}

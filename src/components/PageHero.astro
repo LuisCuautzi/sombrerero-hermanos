@@ -1,0 +1,27 @@
+---
+// Encabezado oscuro y redondeado para las páginas internas
+// (catálogo, categorías, diseños...). Lo que va dentro del slot
+// "migas" sale arriba del título; el slot normal, debajo del texto.
+interface Props {
+  titulo: string;
+  texto?: string | string[];
+}
+const { titulo, texto } = Astro.props;
+const parrafos = Array.isArray(texto) ? texto : texto ? [texto] : [];
+---
+<section class="px-2 pt-4 sm:px-4">
+  <div class="mx-auto max-w-7xl rounded-[28px] bg-cuero-900 px-6 py-10 text-cuero-50 sm:px-10 sm:py-14">
+    <div class="text-sm text-humo [&_a]:underline [&_a:hover]:text-cobre">
+      <slot name="migas" />
+    </div>
+    <div class="mt-4 grid gap-6 lg:grid-cols-2 lg:items-end">
+      <h1 class="text-4xl leading-none sm:text-5xl lg:text-6xl">{titulo}</h1>
+      {parrafos.length > 0 && (
+        <div class="max-w-xl space-y-3 text-base leading-relaxed text-humo">
+          {parrafos.map((p) => <p>{p}</p>)}
+        </div>
+      )}
+    </div>
+    <slot />
+  </div>
+</section>

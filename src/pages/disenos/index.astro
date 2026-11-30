@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { DISENOS } from '../../data/disenos';
+
+const todos = await getCollection('productos');
+// Foto de portada de cada diseño: la del primer producto de su lista
+const tarjetas = DISENOS.map((d) => {
+  const primero = d.productos.map((s) => todos.find((p) => p.id === s)).find(Boolean);
+  return { ...d, foto: primero?.data.imagenes[0], total: d.productos.filter((s) => todos.some((p) => p.id === s)).length };
+});
+---
+<Base titulo="Diseños" descripcion="Diseños que grabamos a mano en acero: Calendario Azteca, Escudo Nacional, nombres, iniciales y fierros de rancho.">
+  <section class="contenedor py-8 sm:py-12">
+    <h1 class="text-4xl sm:text-5xl">Diseños</h1>
+    <p class="mt-2 max-w-2xl text-cuero-700">
+      Algunos de los diseños que más nos piden. Todos se graban a mano y se pueden combinar con tu nombre o el diseño que quieras.
+    </p>
+
+    <div class="mt-8 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
+      {tarjetas.map((d) => (
+        <a href={`/disenos/${d.slug}/`} class="group overflow-hidden rounded-[22px] bg-white ring-1 ring-cuero-200 transition hover:shadow-md">
+          <div class="aspect-square overflow-hidden bg-cuero-100">
+            {d.foto && <img src={d.foto} alt={d.nombre} loading="lazy" width="600" height="600" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />}
+          </div>
+          <div class="p-3 sm:p-4">
+            <h2 class="font-bold leading-snug sm:text-lg">{d.nombre}</h2>
+            <p class="mt-1 text-sm text-cuero-500">{d.total} {d.total === 1 ? 'pieza' : 'piezas'}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

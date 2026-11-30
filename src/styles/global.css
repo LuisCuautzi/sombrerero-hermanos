@@ -1,16 +1,23 @@
 @import 'tailwindcss';
 
+/* ─────────────────────────────────────────────
+   Paleta moderna: carbón + crema + cobre.
+   Se conservan los nombres "cuero-*" para que todas
+   las páginas tomen los colores nuevos sin cambiarlas.
+   ───────────────────────────────────────────── */
 @theme {
-  --color-cuero-50: #faf6f1;
-  --color-cuero-100: #f1e7da;
-  --color-cuero-200: #e2cdb2;
-  --color-cuero-500: #a0703f;
-  --color-cuero-700: #6e4523;
-  --color-cuero-900: #3a2414;
-  --color-acero: #5b6168;
+  --color-cuero-50: #f4efe8;   /* fondo crema */
+  --color-cuero-100: #e6dfd5;  /* fondo de tarjetas suaves */
+  --color-cuero-200: #cfc6ba;  /* bordes */
+  --color-cuero-500: #8a6a3e;  /* acento para texto (cobre oscuro, legible) */
+  --color-cuero-700: #26221e;  /* botones y bloques oscuros */
+  --color-cuero-900: #141210;  /* carbón: texto principal y secciones oscuras */
+  --color-cobre: #c8873a;      /* acento brillante sobre fondo oscuro */
+  --color-humo: #c9c1b7;       /* texto suave sobre fondo oscuro */
+  --color-acero: #5c544c;      /* texto secundario sobre fondo claro */
   --color-whatsapp: #1fa855;
-  --font-display: 'Georgia', 'Times New Roman', serif;
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Outfit', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
 html {
@@ -25,22 +32,58 @@ body {
 h1, h2, h3 {
   @apply font-display;
 }
-
-.btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 font-semibold transition min-h-12;
+/* Títulos grandes: mayúsculas y delgados */
+h1, h2 {
+  @apply font-normal uppercase tracking-tight;
 }
-.btn-primario { @apply bg-cuero-700 text-white hover:bg-cuero-900; }
-.btn-whatsapp { @apply bg-whatsapp text-white hover:brightness-95; }
-.btn-borde { @apply border-2 border-cuero-700 text-cuero-700 hover:bg-cuero-100; }
 
-.contenedor { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+/* Botones tipo píldora */
+.btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition;
+}
+.btn-primario { @apply bg-cuero-900 text-cuero-50 hover:bg-cuero-700; }
+.btn-whatsapp { @apply bg-whatsapp text-white hover:brightness-95; }
+.btn-borde { @apply border border-cuero-900 text-cuero-900 hover:bg-cuero-100; }
+.btn-claro { @apply bg-cuero-50 text-cuero-900 hover:bg-white; }
+
+/* Botón píldora con flecha en círculo: "Ver catálogo →" */
+.btn-flecha {
+  @apply inline-flex min-h-12 items-center gap-3 rounded-full border border-cuero-900 py-1.5 pr-1.5 pl-5 text-sm font-semibold transition hover:bg-cuero-100;
+}
+.btn-flecha > .circulo {
+  @apply flex h-9 w-9 items-center justify-center rounded-full bg-cuero-900 text-cuero-50;
+}
+
+/* Chips */
+.chip {
+  @apply inline-flex items-center rounded-full border border-cuero-200 bg-white px-3.5 py-1.5 text-xs;
+}
+
+.contenedor { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
 
 .input {
-  @apply w-full rounded-lg border border-cuero-200 bg-white px-4 py-3 text-base
+  @apply w-full rounded-xl border border-cuero-200 bg-white px-4 py-3 text-base
     focus:border-cuero-500 focus:ring-2 focus:ring-cuero-200 focus:outline-none;
 }
 .label { @apply mb-1 block text-sm font-semibold; }
 
-/* Ocultar scrollbar en filtros horizontales del celular */
+/* Ocultar scrollbar en filtros y carruseles */
 .sin-scrollbar { scrollbar-width: none; }
 .sin-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Franja de texto en movimiento */
+@keyframes marquesina {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquesina { animation: marquesina 40s linear infinite; }
+
+/* Aparecer al hacer scroll (lo activa el script de Base.astro).
+   Solo se oculta si hay JavaScript, para que nunca quede contenido invisible. */
+.js .aparecer { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.js .aparecer.visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquesina { animation: none; }
+  .js .aparecer { opacity: 1; transform: none; transition: none; }
+}

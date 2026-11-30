@@ -1,125 +1,243 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import ProductCard from '../components/ProductCard.astro';
-import { SITE, CATEGORIAS, waLink } from '../config';
 import ComoPedir from '../components/ComoPedir.astro';
 import Testimonios from '../components/Testimonios.astro';
-import { urlCategoria } from '../data/categorias';
+import { SITE, waLink } from '../config';
+import { INFO_CATEGORIAS } from '../data/categorias';
+import { rutaProducto } from '../i18n';
 
-const productos = await getCollection('productos');
-const destacados = productos
-  .filter((p) => p.data.destacado)
-  .sort((a, b) => a.data.orden - b.data.orden)
-  .slice(0, 8);
+const productos = (await getCollection('productos')).sort((a, b) => a.data.orden - b.data.orden);
+const destacados = productos.filter((p) => p.data.destacado);
+
+// Portada: las 3 primeras piezas destacadas (la primera es la foto grande)
+const portada = destacados.slice(0, 3);
+// Mosaico: las siguientes 6 destacadas (si no hay tantas, repite desde el inicio)
+const mosaico = (destacados.length > 3 ? destacados.slice(3, 9) : destacados).slice(0, 6);
+
+// Colección: una tarjeta por categoría, con la foto de su primera pieza
+const coleccion = INFO_CATEGORIAS.map((c) => {
+  const piezas = productos.filter((p) => p.data.categoria === c.id);
+  return { ...c, foto: piezas[0]?.data.imagenes[0], total: piezas.length };
+}).filter((c) => c.foto);
+// Alturas escalonadas de las tarjetas en compu
+const alturas = ['lg:h-[520px]', 'lg:h-[460px]', 'lg:h-[400px]', 'lg:h-[360px]', 'lg:h-[440px]', 'lg:h-[380px]'];
+
+const acabados = ['Plateado', 'Dorado', 'Negro con plata', 'Con tu nombre', 'Fierro del rancho'];
+const franja = ['Grabado a mano', `Hecho en Amozoc, Puebla`, 'Acero que se hereda', 'Fustes · Espuelas · Frenos · Hebillas'];
 
 const hayTestimonios = (await getCollection('testimonios', (t) => t.data.publicado && t.data.destacado)).length > 0;
-
-const valores = [
-  { titulo: 'Grabado a mano', texto: 'Cada diseño se graba con buril directo sobre el acero, pieza por pieza, sin producción en serie.' },
-  { titulo: 'Trabajamos en acero', texto: 'Fustes forrados, espuelas, frenos, hebillas y estribos de acero, hechos para durar.' },
-  { titulo: 'A tu medida', texto: 'Tu nombre, iniciales, el fierro de tu rancho o el diseño que quieras.' },
-];
 ---
-<Base>
-  <!-- Hero -->
-  <section class="relative overflow-hidden bg-cuero-900 text-white">
-    <video
-      class="absolute inset-0 h-full w-full object-cover opacity-40"
-      src="/video/taller-portada.mp4"
-      poster="/img/portada.webp"
-      autoplay muted loop playsinline
-      aria-hidden="true"
-    ></video>
-    <div class="contenedor relative py-16 sm:py-24 lg:py-32">
-      <img src="/img/logo-claro.svg" alt={SITE.nombre} width="200" height="171" class="mb-6 w-36 sm:w-48" />
-      <p class="text-sm font-semibold uppercase tracking-widest text-cuero-200">Talabartería artesanal en acero</p>
-      <h1 class="mt-3 max-w-2xl text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
-        Acero grabado a mano para el jinete de verdad
-      </h1>
-      <p class="mt-4 max-w-xl text-lg text-cuero-100">{SITE.descripcion}</p>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-        <a href="/catalogo/" class="btn bg-white text-cuero-900 hover:bg-cuero-100">Ver catálogo</a>
-        <a href={waLink('Hola, me gustaría cotizar una pieza.')} target="_blank" rel="noopener" class="btn btn-whatsapp">
-          Cotizar por WhatsApp
-        </a>
+<Base alterno="/en/">
+  <!-- ═══ PORTADA ═══ -->
+  <section class="px-2 pt-4 sm:px-4">
+    <div class="mx-auto grid max-w-7xl gap-4 rounded-[28px] bg-cuero-900 p-3 text-cuero-50 sm:p-5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8 lg:p-7">
+      <!-- Foto grande (en celular va primero) -->
+      <div class="relative min-h-[440px] overflow-hidden rounded-[22px] bg-cuero-700 sm:min-h-[560px] lg:order-2 lg:min-h-[680px]">
+        {portada[0] && (
+          <img
+            id="portada-foto"
+            src={portada[0].data.imagenes[0]}
+            alt={portada[0].data.nombre}
+            class="absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
+          />
+        )}
+        <div class="absolute inset-0 bg-gradient-to-t from-cuero-900/70 via-transparent to-cuero-900/30 lg:from-cuero-900/40"></div>
+        <!-- Burbujas -->
+        <span class="absolute top-[32%] right-[8%] rounded-2xl rounded-bl-sm bg-cuero-50 px-3.5 py-2 text-xs text-cuero-900 shadow sm:text-sm">Grabado a buril</span>
+        <span class="absolute top-[56%] left-[8%] rounded-2xl rounded-br-sm bg-cuero-50 px-3.5 py-2 text-xs text-cuero-900 shadow sm:text-sm">Forrado en acero</span>
+        <!-- Nombre de la pieza y acabados -->
+        <div class="absolute inset-x-3 bottom-3 flex flex-col gap-3 sm:inset-x-5 sm:bottom-5 lg:flex-row lg:items-end lg:justify-between">
+          {portada[0] && (
+            <a id="portada-link" href={rutaProducto(portada[0].id, 'es')} class="inline-flex w-fit items-center gap-2 rounded-full bg-cuero-900/70 px-4 py-2 text-sm backdrop-blur hover:bg-cuero-900">
+              <span id="portada-nombre">{portada[0].data.nombre}</span> →
+            </a>
+          )}
+          <div class="hidden max-w-sm flex-wrap justify-end gap-2 lg:flex">
+            {acabados.map((a) => <span class="rounded-full border border-cuero-50/60 bg-cuero-900/40 px-3 py-1.5 text-xs backdrop-blur">{a}</span>)}
+          </div>
+        </div>
+      </div>
+
+      <!-- Texto -->
+      <div class="flex flex-col justify-between gap-8 px-2 pb-3 lg:order-1 lg:py-4">
+        <div>
+          <p class="text-xs font-semibold tracking-[.2em] text-humo uppercase">Talabartería artesanal en acero</p>
+          <h1 class="mt-4 text-4xl leading-[1.02] sm:text-6xl lg:text-[56px] xl:text-[64px]">
+            Acero grabado a mano.<br /><span class="text-cobre">Hecho para durar.</span>
+          </h1>
+        </div>
+
+        <div class="flex flex-col gap-5">
+          <!-- Miniaturas: cambian la foto grande -->
+          {portada.length > 1 && (
+            <div class="flex items-end gap-3">
+              {portada.map((p, i) => (
+                <button
+                  class:list={['miniatura-portada overflow-hidden rounded-2xl ring-offset-2 ring-offset-cuero-900 transition', i === 0 && 'ring-2 ring-cobre']}
+                  data-src={p.data.imagenes[0]}
+                  data-nombre={p.data.nombre}
+                  data-href={rutaProducto(p.id, 'es')}
+                  aria-label={`Ver ${p.data.nombre}`}
+                >
+                  <img src={p.data.imagenes[0]} alt="" loading="lazy" class="h-20 w-20 object-cover sm:h-28 sm:w-28" />
+                </button>
+              ))}
+            </div>
+          )}
+          <div class="flex gap-2">
+            <button id="portada-ant" class="flex h-11 w-11 items-center justify-center rounded-full border border-cuero-700 hover:bg-cuero-700" aria-label="Pieza anterior">←</button>
+            <button id="portada-sig" class="flex h-11 w-11 items-center justify-center rounded-full bg-cuero-50 text-cuero-900 hover:bg-white" aria-label="Pieza siguiente">→</button>
+          </div>
+          <p class="max-w-md text-[15px] leading-relaxed text-humo">{SITE.descripcion}</p>
+          <div class="flex flex-wrap gap-2 lg:hidden">
+            {acabados.map((a) => <span class="rounded-full border border-cuero-700 px-3 py-1.5 text-xs">{a}</span>)}
+          </div>
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <a href="/catalogo/" class="btn btn-claro">Ver catálogo</a>
+            <a href={waLink('Hola, me gustaría cotizar una pieza.')} target="_blank" rel="noopener" class="btn btn-whatsapp">Cotizar por WhatsApp</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Categorías -->
-  <section class="contenedor py-12 sm:py-16">
-    <h2 class="text-2xl font-bold sm:text-3xl">¿Qué estás buscando?</h2>
-    <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-      {CATEGORIAS.map((c) => (
+  <!-- ═══ LA COLECCIÓN ═══ -->
+  <section class="contenedor aparecer pt-20 sm:pt-28">
+    <div class="grid gap-6 lg:grid-cols-[1fr_1fr_auto] lg:items-start">
+      <h2 class="text-4xl sm:text-5xl">La colección</h2>
+      <div>
+        <p class="font-display text-sm font-semibold tracking-wider uppercase">Nuestro oficio</p>
+        <p class="mt-2 max-w-md text-[15px] leading-relaxed text-acero">Cada pieza se traza y se graba línea por línea, directo sobre el acero. Nada se hace en serie.</p>
+      </div>
+      <a href="/catalogo/" class="btn-flecha w-fit">Ver catálogo <span class="circulo" aria-hidden="true">→</span></a>
+    </div>
+
+    <div id="coleccion" class="sin-scrollbar -mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 lg:mx-0 lg:items-end lg:px-0">
+      {coleccion.map((c, i) => (
         <a
-          href={urlCategoria(c.id)}
-          class="flex min-h-20 items-center justify-center rounded-xl bg-white p-4 text-center font-semibold shadow-sm ring-1 ring-cuero-100 hover:bg-cuero-100"
+          href={`/${c.slug}/`}
+          class:list={['group relative h-[380px] w-[78%] shrink-0 snap-start overflow-hidden rounded-[24px] sm:w-[44%] lg:w-[calc(25%-12px)]', alturas[i % alturas.length]]}
         >
-          {c.nombre}
+          <img src={c.foto} alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+          <span class="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl bg-cuero-900/80 py-3 pr-3 pl-4 text-cuero-50 backdrop-blur-sm">
+            <span>
+              <span class="block font-display text-lg font-medium">{c.nombre}</span>
+              <span class="text-xs text-humo">{c.total} {c.total === 1 ? 'pieza' : 'piezas'}</span>
+            </span>
+            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-cuero-50 text-cuero-900" aria-hidden="true">→</span>
+          </span>
         </a>
       ))}
     </div>
-  </section>
-
-  <!-- Destacados -->
-  <section class="contenedor pb-12 sm:pb-16">
-    <div class="flex items-end justify-between gap-4">
-      <h2 class="text-2xl font-bold sm:text-3xl">Piezas destacadas</h2>
-      <a href="/catalogo/" class="shrink-0 text-sm font-semibold text-cuero-500 underline">Ver todo</a>
-    </div>
-    <div class="mt-6 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
-      {destacados.map((p) => <ProductCard producto={p} />)}
+    <div class="mt-5 flex justify-end gap-2">
+      <button id="col-ant" class="flex h-11 w-11 items-center justify-center rounded-full border border-cuero-900 hover:bg-cuero-100" aria-label="Anterior">←</button>
+      <button id="col-sig" class="flex h-11 w-11 items-center justify-center rounded-full bg-cuero-900 text-cuero-50 hover:bg-cuero-700" aria-label="Siguiente">→</button>
     </div>
   </section>
 
-  <!-- Valores -->
-  <section class="bg-cuero-100 py-12 sm:py-16">
-    <div class="contenedor grid gap-6 md:grid-cols-3">
-      {valores.map((v) => (
-        <div class="rounded-xl bg-white p-6 shadow-sm">
-          <h3 class="text-xl font-bold">{v.titulo}</h3>
-          <p class="mt-2 text-cuero-700">{v.texto}</p>
-        </div>
+  <!-- ═══ FRANJA EN MOVIMIENTO ═══ -->
+  <div class="mt-20 overflow-hidden bg-cuero-900 py-5 text-cuero-50 sm:mt-28" aria-hidden="true">
+    <div class="marquesina flex w-max gap-8 font-display text-2xl font-light whitespace-nowrap sm:text-3xl">
+      {[0, 1].map(() => franja.map((f) => <span class="flex items-center gap-8">{f} <span class="text-cobre">✦</span></span>))}
+    </div>
+  </div>
+
+  <!-- ═══ OFICIO ═══ -->
+  <section class="contenedor aparecer grid items-center gap-10 py-20 sm:py-28 lg:grid-cols-2 lg:gap-16">
+    <div>
+      <h2 class="text-4xl leading-[1.05] sm:text-5xl">Piezas que<br />se heredan</h2>
+      <div class="mt-6 max-w-lg space-y-4 text-base leading-relaxed text-acero">
+        {SITE.nosotros.parrafos.map((p) => <p>{p}</p>)}
+      </div>
+      <a href="/nosotros/" class="btn-flecha mt-8">Conoce el taller <span class="circulo" aria-hidden="true">→</span></a>
+    </div>
+    <div class="overflow-hidden rounded-[24px] bg-cuero-900">
+      <video class="aspect-[4/3] w-full object-cover" src="/video/taller.mp4" poster="/img/artesano-trabajando.webp" controls playsinline preload="none"></video>
+    </div>
+  </section>
+
+  <!-- ═══ MOSAICO ═══ -->
+  {mosaico.length > 0 && (
+    <section class="contenedor aparecer grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+      <div class="flex aspect-square items-center justify-center rounded-[20px] bg-cuero-100 p-6 text-center font-display text-lg leading-snug sm:text-xl"><p>Cada línea,<br />hecha a mano.</p></div>
+      {mosaico.map((p) => (
+        <a href={rutaProducto(p.id, 'es')} class="group block aspect-square overflow-hidden rounded-[20px]" aria-label={p.data.nombre}>
+          <img src={p.data.imagenes[0]} alt={p.data.nombre} loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+        </a>
       ))}
-    </div>
-  </section>
+      <div class="flex aspect-square items-center justify-center rounded-[20px] bg-cuero-900 p-6 text-center font-display text-lg leading-snug text-cuero-50 sm:text-xl"><p>Tu nombre, tu fierro,<br /><span class="text-cobre">tu diseño.</span></p></div>
+    </section>
+  )}
 
   <ComoPedir />
 
   <!-- Testimonios: solo aparece si hay alguno publicado y destacado -->
   {hayTestimonios && (
-    <section class="contenedor py-12 sm:py-16">
+    <section class="contenedor aparecer pb-20 sm:pb-28">
       <div class="flex items-end justify-between gap-4">
-        <h2 class="text-2xl font-bold sm:text-3xl">Lo que dicen nuestros clientes</h2>
-        <a href="/clientes/" class="shrink-0 text-sm font-semibold text-cuero-500 underline">Ver todos</a>
+        <h2 class="text-4xl sm:text-5xl">Lo que dicen nuestros clientes</h2>
+        <a href="/clientes/" class="btn-flecha shrink-0">Ver todos <span class="circulo" aria-hidden="true">→</span></a>
       </div>
-      <div class="mt-6">
+      <div class="mt-8">
         <Testimonios soloDestacados limite={3} />
       </div>
     </section>
   )}
 
-  <!-- Proceso -->
-  <section class="contenedor grid items-center gap-8 py-12 sm:py-16 md:grid-cols-2">
-    <img src="/img/artesano-trabajando.webp" alt="Artesano grabando a mano la cabeza de un fuste de acero" loading="lazy" class="aspect-[4/3] w-full rounded-xl object-cover" />
-    <div>
-      <h2 class="text-2xl font-bold sm:text-3xl">Oficio de familia</h2>
-      <p class="mt-4 text-cuero-700">
-        Cada diseño se dibuja y se graba a mano con buril, directo sobre el acero. Así salen los fustes, espuelas,
-        frenos y hebillas de nuestro taller: piezas únicas, hechas para durar.
-        {/* ✏️ Aquí se puede agregar la historia corta del taller: cuántos años lleva y quién lo empezó. */}
-      </p>
-      <a href="/nosotros/" class="btn btn-borde mt-6">Conoce el taller</a>
-    </div>
-  </section>
-
-  <!-- CTA pedidos -->
-  <section class="contenedor">
-    <div class="rounded-2xl bg-cuero-700 px-6 py-10 text-center text-white sm:px-12">
-      <h2 class="text-2xl font-bold sm:text-3xl">¿Buscas algo a tu medida?</h2>
-      <p class="mx-auto mt-3 max-w-xl text-cuero-100">Fustes, espuelas, frenos y hebillas de acero con tu nombre, iniciales o el fierro de tu rancho.</p>
-      <a href="/pedidos/" class="btn mt-6 bg-white text-cuero-900 hover:bg-cuero-100">Hacer un pedido especial</a>
+  <!-- ═══ TARJETA PARA COTIZAR SOBRE FOTO ═══ -->
+  <section class="aparecer px-2 sm:px-4">
+    <div class="relative mx-auto flex max-w-7xl justify-center overflow-hidden rounded-[28px] px-3 py-10 sm:px-6 sm:py-24">
+      <img src="/img/fustes-taller.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover brightness-50" />
+      <div class="relative grid w-full max-w-4xl items-center gap-6 rounded-[24px] bg-white p-3 sm:grid-cols-[0.8fr_1fr] sm:gap-8 sm:p-5">
+        {destacados[0] && (
+          <img src={destacados[destacados.length > 1 ? 1 : 0].data.imagenes[0]} alt="" loading="lazy" class="aspect-[4/3] w-full rounded-[18px] object-cover sm:aspect-[4/5]" />
+        )}
+        <div class="px-2 pb-3 sm:px-0 sm:pr-4">
+          <h2 class="text-3xl leading-tight normal-case sm:text-4xl">¿Tienes una pieza en mente?</h2>
+          <p class="mt-4 text-[15px] leading-relaxed text-acero">Mándanos tu idea o una foto de referencia y te cotizamos tu fuste, espuelas o hebilla a la medida.</p>
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+            <a href={waLink('Hola, quiero cotizar una pieza a mi medida.')} target="_blank" rel="noopener" class="btn btn-primario">Cotizar por WhatsApp</a>
+            <a href="/pedidos/" class="btn btn-borde">Formulario</a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 </Base>
+
+<script>
+  // Portada: las miniaturas y las flechas cambian la foto grande
+  const foto = document.getElementById('portada-foto') as HTMLImageElement | null;
+  const nombre = document.getElementById('portada-nombre');
+  const link = document.getElementById('portada-link') as HTMLAnchorElement | null;
+  const minis = [...document.querySelectorAll<HTMLButtonElement>('.miniatura-portada')];
+  let actual = 0;
+
+  function mostrar(i: number) {
+    if (!foto || !minis.length) return;
+    actual = (i + minis.length) % minis.length;
+    const m = minis[actual];
+    foto.style.opacity = '0';
+    setTimeout(() => {
+      foto.src = m.dataset.src!;
+      foto.alt = m.dataset.nombre!;
+      foto.style.opacity = '1';
+    }, 200);
+    if (nombre) nombre.textContent = m.dataset.nombre!;
+    if (link) link.href = m.dataset.href!;
+    minis.forEach((b, j) => {
+      b.classList.toggle('ring-2', j === actual);
+      b.classList.toggle('ring-cobre', j === actual);
+    });
+  }
+  minis.forEach((b, i) => b.addEventListener('click', () => mostrar(i)));
+  document.getElementById('portada-ant')?.addEventListener('click', () => mostrar(actual - 1));
+  document.getElementById('portada-sig')?.addEventListener('click', () => mostrar(actual + 1));
+
+  // Colección: flechas que deslizan el carrusel
+  const col = document.getElementById('coleccion');
+  const paso = () => (col ? col.clientWidth * 0.8 : 0);
+  document.getElementById('col-ant')?.addEventListener('click', () => col?.scrollBy({ left: -paso(), behavior: 'smooth' }));
+  document.getElementById('col-sig')?.addEventListener('click', () => col?.scrollBy({ left: paso(), behavior: 'smooth' }));
+</script>

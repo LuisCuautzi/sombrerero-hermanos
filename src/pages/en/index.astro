@@ -1,0 +1,131 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { SITE, waLink } from '../../config';
+import { TEXTOS_EN as T } from '../../i18n';
+
+const productos = await getCollection('productos');
+const destacados = productos
+  .filter((p) => p.data.destacado)
+  .sort((a, b) => a.data.orden - b.data.orden)
+  .slice(0, 8);
+// Foto de cada categoría: la del primer producto de esa categoría
+const categorias = T.categorias.map((c) => ({
+  ...c,
+  foto: productos.filter((p) => p.data.categoria === c.id).sort((a, b) => a.data.orden - b.data.orden)[0]?.data.imagenes[0],
+}));
+const telefonos = SITE.telefono.split('/').map((t) => t.trim());
+---
+<Base lang="en" alterno="/">
+  <!-- Hero -->
+  <section class="px-2 pt-4 sm:px-4">
+  <div class="relative mx-auto max-w-7xl overflow-hidden rounded-[28px] bg-cuero-900 text-cuero-50">
+    <video
+      class="absolute inset-0 h-full w-full object-cover opacity-40"
+      src="/video/taller-portada.mp4"
+      poster="/img/portada.webp"
+      autoplay muted loop playsinline
+      aria-hidden="true"
+    ></video>
+    <div class="contenedor relative py-16 sm:py-24 lg:py-32">
+      <img src="/img/logo-claro.svg" alt={SITE.nombre} width="200" height="171" class="mb-6 w-36 sm:w-48" />
+      <p class="text-sm font-semibold uppercase tracking-widest text-cuero-200">Handmade in Mexico</p>
+      <h1 class="mt-4 max-w-2xl text-4xl leading-[1.02] sm:text-6xl">{T.heroTitulo}</h1>
+      <p class="mt-4 max-w-xl text-lg text-cuero-100">{T.heroTexto}</p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href="/en/catalog/" class="btn btn-claro">View catalog</a>
+        <a href={waLink('Hello, I would like a quote for a piece.')} target="_blank" rel="noopener" class="btn btn-whatsapp">Get a quote on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- Categorías -->
+  <section class="contenedor py-12 sm:py-16">
+    <h2 class="text-3xl sm:text-4xl">What we make</h2>
+    <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-6">
+      {categorias.map((c) => (
+        <a href={`/en/catalog/?categoria=${c.id}`} class="group relative aspect-[4/3] overflow-hidden rounded-[22px] bg-cuero-900">
+          {c.foto && <img src={c.foto} alt="" loading="lazy" class="h-full w-full object-cover opacity-70 transition duration-300 group-hover:scale-105" />}
+          <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 p-3 font-display text-lg font-bold text-white sm:text-xl">{c.nombre}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Destacados -->
+  <section class="contenedor pb-12 sm:pb-16">
+    <div class="flex items-end justify-between gap-4">
+      <h2 class="text-3xl sm:text-4xl">Featured pieces</h2>
+      <a href="/en/catalog/" class="shrink-0 text-sm font-semibold text-cuero-500 underline">See all</a>
+    </div>
+    <div class="mt-6 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
+      {destacados.map((p) => <ProductCard producto={p} lang="en" />)}
+    </div>
+  </section>
+
+  <!-- Cómo pedir -->
+  <section id="how-to-order" class="scroll-mt-20 bg-white py-12 sm:py-16">
+    <div class="contenedor">
+      <h2 class="text-3xl sm:text-4xl">How to order</h2>
+      <ol class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {T.comoPedir.map((p, i) => (
+          <li class="flex gap-4 rounded-[22px] bg-cuero-900 p-6 text-cuero-50">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cuero-700 font-bold text-white">{i + 1}</span>
+            <div>
+              <h3 class="font-bold">{p.titulo}</h3>
+              <p class="mt-1 text-sm text-humo">{p.texto}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Nosotros -->
+  <section id="about" class="contenedor scroll-mt-20 grid items-center gap-8 py-12 sm:py-16 md:grid-cols-2">
+    <video class="w-full rounded-[24px] bg-black" src="/video/taller.mp4" poster="/img/artesano-trabajando.webp" controls playsinline preload="metadata"></video>
+    <div>
+      <h2 class="text-3xl sm:text-4xl">Our workshop</h2>
+      <div class="mt-4 space-y-3 text-cuero-700">
+        {T.nosotros.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Preguntas -->
+  <section class="contenedor max-w-3xl pb-12">
+    <h2 class="text-3xl sm:text-4xl">Frequently asked questions</h2>
+    <div class="mt-6 divide-y divide-cuero-200 rounded-[22px] bg-white ring-1 ring-cuero-200">
+      {T.preguntas.map((q) => (
+        <details class="group p-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between font-semibold">
+            {q.p}
+            <span class="ml-4 text-2xl leading-none transition group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-3 text-cuero-700">{q.r}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contact" class="contenedor scroll-mt-20">
+    <div class="grid gap-8 rounded-[28px] bg-cuero-900 px-6 py-10 text-cuero-50 sm:px-12 md:grid-cols-2">
+      <div>
+        <h2 class="text-3xl sm:text-4xl">Contact us</h2>
+        <p class="mt-3 text-cuero-100">Tell us what you need and we'll send you a quote.</p>
+        <a href={waLink('Hello, I would like some information.')} target="_blank" rel="noopener" class="btn btn-whatsapp mt-6 w-full sm:w-auto">Message us on WhatsApp</a>
+      </div>
+      <dl class="space-y-3 text-sm">
+        <div>
+          <dt class="font-bold">Phone / WhatsApp</dt>
+          {telefonos.map((t) => <dd><a href={`tel:${t.replace(/\s/g, '')}`} class="underline">{t}</a></dd>)}
+        </div>
+        <div><dt class="font-bold">Email</dt><dd><a href={`mailto:${SITE.email}`} class="underline">{SITE.email}</a></dd></div>
+        <div><dt class="font-bold">Workshop</dt><dd>{SITE.direccion}, Mexico</dd></div>
+      </dl>
+    </div>
+  </section>
+</Base>

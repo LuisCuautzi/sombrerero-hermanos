@@ -1,0 +1,412 @@
+{
+  "productos": [
+    {
+      "slug": "fuste-dorado-rancho-los-dos-potros",
+      "nombre": "Gold “Rancho Los Dos Potros” saddle tree",
+      "resumen": "Steel-covered saddle tree with a gold finish, hand-engraved with the ranch name, horses and an initial in the center.",
+      "detalle": "The horn cap is engraved with the ranch name around the edge, two horses and an initial in the center. The whole piece carries fine floral engraving and Greek fret, finished with a rope border."
+    },
+    {
+      "slug": "fuste-dorado-y-negro-grabado",
+      "nombre": "Gold and black engraved saddle tree",
+      "resumen": "Steel-covered saddle tree with a black background and gold engraving of foliage and Greek fret, from horn to cantle.",
+      "detalle": "Gold on black contrast throughout: a circular design on the horn cap, with foliage and Greek fret hand-engraved on the neck and cantle."
+    },
+    {
+      "slug": "fuste-calendario-azteca-plateado",
+      "nombre": "Aztec Calendar saddle tree",
+      "resumen": "Mirror-polished steel-covered saddle tree with the Aztec Calendar engraved on the horn cap.",
+      "detalle": "The horn cap carries the full Aztec Calendar, with foliage engraved on the neck and cantle. Bright silver finish."
+    },
+    {
+      "slug": "fuste-escudo-nacional",
+      "nombre": "Mexican Coat of Arms saddle tree",
+      "resumen": "Steel-covered saddle tree with a black background and the Mexican Coat of Arms hand-engraved on the horn cap and neck.",
+      "detalle": "The eagle of the Mexican Coat of Arms engraved in silver on black, on the horn cap and neck, with fine engraving across the cantle."
+    },
+    {
+      "slug": "fuste-negro-floral",
+      "nombre": "Black saddle tree with floral engraving",
+      "resumen": "Steel-covered saddle tree with a black background and silver floral engraving covering the whole piece.",
+      "detalle": "Vine and flower design hand-engraved from horn cap to tip, on a black background that makes the lines stand out."
+    },
+    {
+      "slug": "fuste-dorado-floral-medallon",
+      "nombre": "Gold floral saddle tree with medallion",
+      "resumen": "Gold steel-covered saddle tree with leaf engraving and medallions on the front of the neck and the horn cap.",
+      "detalle": "Leaf and foliage engraving across the whole piece, with raised medallions on the front. Bright gold finish."
+    },
+    {
+      "slug": "fuste-dorado-san-judas",
+      "nombre": "Gold St. Jude saddle tree",
+      "resumen": "Gold steel-covered saddle tree with St. Jude Thaddeus engraved on the horn cap.",
+      "detalle": "The religious image sits in the center of the horn cap, surrounded by Greek fret and foliage, with matching engraving on the cantle."
+    },
+    {
+      "slug": "fuste-dorado-con-nombre",
+      "nombre": "Gold saddle tree with name",
+      "resumen": "Gold steel-covered saddle tree with a name engraved around the horn cap.",
+      "detalle": "Name engraved around the horn cap, with floral engraving on the neck and cantle."
+    },
+    {
+      "slug": "fuste-dorado-nombre-en-letra-cursiva",
+      "nombre": "Gold saddle tree with script name",
+      "resumen": "Gold steel-covered saddle tree with a name in script lettering on the horn cap and floral engraving.",
+      "detalle": "Raised script name on the horn cap, surrounded by engraved foliage, with Greek fret on the cantle."
+    },
+    {
+      "slug": "fuste-dorado-inicial-r",
+      "nombre": "Gold saddle tree with initial",
+      "resumen": "Gold steel-covered saddle tree with an initial engraved on the horn cap.",
+      "detalle": "Initial engraved in the center of the horn cap, with fine foliage across the neck."
+    },
+    {
+      "slug": "fuste-dorado-floral",
+      "nombre": "Gold floral saddle tree",
+      "resumen": "Gold steel-covered saddle tree with floral engraving across the horn cap and cantle.",
+      "detalle": "Hand-engraved flowers and leaves with a gold finish."
+    },
+    {
+      "slug": "fuste-dorado-con-letras",
+      "nombre": "Gold saddle tree with lettering on the cantle",
+      "resumen": "Gold steel-covered saddle tree with lettering engraved on the cantle and fine foliage.",
+      "detalle": "Large letters engraved along the cantle over a foliage background."
+    },
+    {
+      "slug": "fuste-dorado-leon",
+      "nombre": "Gold saddle tree with lion",
+      "resumen": "Gold steel-covered saddle tree with a lion, initials and Greek fret hand-engraved.",
+      "detalle": "Horn cap with a name and a lion in the center, initials on the neck, and Greek fret and foliage across the whole piece."
+    },
+    {
+      "slug": "fuste-plateado-grabado",
+      "nombre": "Engraved silver saddle tree",
+      "resumen": "Steel-covered saddle tree with a silver finish and foliage and Greek fret engraving.",
+      "detalle": "Fine engraving on the horn cap, neck and cantle, with Greek fret along the edges."
+    },
+    {
+      "slug": "fuste-calendario-azteca-cromado",
+      "nombre": "Chrome Aztec Calendar saddle tree",
+      "resumen": "Steel-covered saddle tree with the Aztec Calendar engraved on a large horn cap.",
+      "detalle": "Finely detailed Aztec Calendar with a bright chrome finish."
+    },
+    {
+      "slug": "fuste-calendario-azteca-blanco",
+      "nombre": "White Aztec Calendar saddle tree",
+      "resumen": "Steel-covered saddle tree with the Aztec Calendar on the horn cap and engraving on the cantle.",
+      "detalle": "Aztec Calendar engraved on the horn cap with a light finish, and floral engraving on the cantle."
+    },
+    {
+      "slug": "fuste-plateado-medallon",
+      "nombre": "Silver saddle tree with medallion",
+      "resumen": "Silver steel-covered saddle tree with a medallion and Greek fret engraved on the horn cap and neck.",
+      "detalle": "Circular design on the horn cap and a medallion on the front of the neck, with Greek fret along the edges."
+    },
+    {
+      "slug": "fuste-pavonado-grabado",
+      "nombre": "Blued engraved saddle tree",
+      "resumen": "Steel-covered saddle tree with a dark finish and silver floral engraving.",
+      "detalle": "Dark finish with foliage engraving that stands out in silver, on the horn cap and neck."
+    },
+    {
+      "slug": "fuste-plateado-calado",
+      "nombre": "Deep-cut silver saddle tree",
+      "resumen": "Silver steel-covered saddle tree with deep floral engraving on the horn cap and neck.",
+      "detalle": "Deep-cut floral engraving with a bright silver finish."
+    },
+    {
+      "slug": "fuste-negro-y-plata-herradura",
+      "nombre": "Black and silver horseshoe saddle tree",
+      "resumen": "Steel-covered saddle tree with a black background, a horseshoe in the center of the horn cap and a rope border.",
+      "detalle": "Horseshoe and foliage engraved in silver on black, with a rope border on the horn cap and cantle."
+    },
+    {
+      "slug": "fuste-herradura-dorada",
+      "nombre": "Saddle tree with engraved horseshoe",
+      "resumen": "Steel-covered saddle tree with a horseshoe and Greek fret engraved on the horn cap.",
+      "detalle": "Large horseshoe in the center of the horn cap, surrounded by Greek fret and foliage."
+    },
+    {
+      "slug": "fuste-negro-grecas-inicial",
+      "nombre": "Black saddle tree with Greek fret and initial",
+      "resumen": "Steel-covered saddle tree with a black background, Greek fret and a large initial engraved on the neck.",
+      "detalle": "Greek fret and foliage in silver on black, with a large initial on the front."
+    },
+    {
+      "slug": "fuste-plateado-floral",
+      "nombre": "Silver floral saddle tree",
+      "resumen": "Silver steel-covered saddle tree with floral engraving across the whole piece.",
+      "detalle": "Floral engraving from horn cap to cantle with a silver finish."
+    },
+    {
+      "slug": "fuste-blanco-y-negro-con-nombre",
+      "nombre": "Black and white saddle tree with name",
+      "resumen": "Steel-covered saddle tree with black engraving on a light background and a name on the horn cap.",
+      "detalle": "Foliage and a name engraved on the horn cap and cantle."
+    },
+    {
+      "slug": "fuste-plateado-virgen",
+      "nombre": "Silver saddle tree with religious image",
+      "resumen": "Silver steel-covered saddle tree with a religious image and a name engraved on the horn cap.",
+      "detalle": "Image in the center of the horn cap with a name around the edge and foliage on the cantle."
+    },
+    {
+      "slug": "fuste-plateado-jo",
+      "nombre": "Silver saddle tree with initials",
+      "resumen": "Silver steel-covered saddle tree with initials engraved on the horn cap and neck.",
+      "detalle": "Initials in the center of the horn cap and on the front of the neck, surrounded by foliage."
+    },
+    {
+      "slug": "fuste-plateado-con-apellido",
+      "nombre": "Silver saddle tree with last name on the cantle",
+      "resumen": "Silver steel-covered saddle tree with a last name engraved on the cantle.",
+      "detalle": "Last name in large letters on the cantle, with foliage and a rope border."
+    },
+    {
+      "slug": "fuste-plateado-teja-grabada",
+      "nombre": "Silver saddle tree with engraved cantle",
+      "resumen": "Steel-covered saddle tree with a name on the cantle and black and silver engraving.",
+      "detalle": "Cantle with an engraved name and foliage, finished with a rope border."
+    },
+    {
+      "slug": "fuste-plateado-grecas",
+      "nombre": "Silver saddle tree with Greek fret",
+      "resumen": "Silver steel-covered saddle tree with Greek fret and foliage engraved on the cantle.",
+      "detalle": "Greek fret along the edges and foliage in the center, with a silver finish."
+    },
+    {
+      "slug": "fuste-cromado-azul",
+      "nombre": "Chrome saddle tree with engraved design",
+      "resumen": "Chrome steel saddle tree horn cap with a hand-engraved design.",
+      "detalle": "Design engraved over a mirror chrome finish."
+    },
+    {
+      "slug": "piezas-con-inicial-s",
+      "nombre": "Saddle tree pieces with initial",
+      "resumen": "Silver steel pieces with an initial, Greek fret and foliage hand-engraved.",
+      "detalle": "Set of pieces engraved with the same initial, Greek fret along the edge and foliage in the center."
+    },
+    {
+      "slug": "espuelas-doradas-con-nombre",
+      "nombre": "Gold spurs with cut-out name",
+      "resumen": "Steel spurs with a gold finish, a cut-out name on the shank and a large rowel.",
+      "detalle": "Name cut out along the shank, floral engraving and a large spiked rowel. Bright gold finish."
+    },
+    {
+      "slug": "espuelas-doradas-con-nombre-ii",
+      "nombre": "Gold spurs with name",
+      "resumen": "Gold steel spurs with an engraved name and a spiked rowel.",
+      "detalle": "Name on the shank with a gold finish and a large rowel."
+    },
+    {
+      "slug": "espuelas-plateadas-estrella-engrane",
+      "nombre": "Silver spurs with gear rowel",
+      "resumen": "Silver steel spurs with a gear-style rowel and engraving on the shank.",
+      "detalle": "Gear-style rowel and engraved shank, with a silver finish."
+    },
+    {
+      "slug": "espuelas-negras-y-plata",
+      "nombre": "Black and silver spurs",
+      "resumen": "Steel spurs with silver engraving on black and a long-spiked rowel.",
+      "detalle": "Wide shank hand-engraved, with a long-spiked rowel and a dark finish."
+    },
+    {
+      "slug": "espuelas-con-nombre-plateadas",
+      "nombre": "Silver spurs with name",
+      "resumen": "Silver steel spurs with a name and Greek fret engraved on the shank.",
+      "detalle": "Name in the center of the shank with Greek fret along the edges and a spiked rowel."
+    },
+    {
+      "slug": "espuelas-con-nombre-y-greca",
+      "nombre": "Spurs with name and Greek fret",
+      "resumen": "Silver steel spurs with a raised name and Greek fret.",
+      "detalle": "Raised name on the shank, engraved Greek fret and a spiked rowel."
+    },
+    {
+      "slug": "espuelas-con-titulo",
+      "nombre": "Spurs with name and title",
+      "resumen": "Steel spurs with a name engraved on the shank and a small rowel.",
+      "detalle": "Name on the shank with a silver finish."
+    },
+    {
+      "slug": "espuelas-con-numero",
+      "nombre": "Spurs with number",
+      "resumen": "Steel spurs with a letter and number engraved on the shank.",
+      "detalle": "Custom engraving on the shank with a silver finish."
+    },
+    {
+      "slug": "espuelas-plateadas-fierro",
+      "nombre": "Spurs with gold ranch brand",
+      "resumen": "Silver steel spurs with a gold ranch brand and floral engraving.",
+      "detalle": "The ranch brand in gold on the silver shank, with floral engraving."
+    },
+    {
+      "slug": "espuelas-negro-y-plata-grabadas",
+      "nombre": "Black and silver engraved spurs",
+      "resumen": "Steel spurs engraved in silver on black with a spiked rowel.",
+      "detalle": "Floral engraving on the shank over a dark background."
+    },
+    {
+      "slug": "espuela-estrella-flor",
+      "nombre": "Spur with flower rowel",
+      "resumen": "Silver steel spur with a flower-shaped rowel.",
+      "detalle": "Large flower-shaped rowel and engraved shank."
+    },
+    {
+      "slug": "espuelas-coleccion-plateadas",
+      "nombre": "Silver spur collection",
+      "resumen": "Several pairs of engraved silver steel spurs made in our workshop.",
+      "detalle": "A selection of pairs with different engravings and rowels."
+    },
+    {
+      "slug": "espuelas-acabado-antiguo",
+      "nombre": "Spurs with antique finish",
+      "resumen": "Steel spurs with an aged finish and engraving.",
+      "detalle": "Several pairs with an antique-tone finish and engraved shanks."
+    },
+    {
+      "slug": "hebilla-centenario-y-toro",
+      "nombre": "Buckle with gold coin and bull",
+      "resumen": "Cut-out steel buckle with a Centenario-style coin in the center and an engraved bull.",
+      "detalle": "Cut-out design with the coin on top and the bull below, framed by foliage."
+    },
+    {
+      "slug": "hebilla-herradura-caballo",
+      "nombre": "Horseshoe and horse buckle",
+      "resumen": "Cut-out steel buckle with a horseshoe and a horse head in the center.",
+      "detalle": "Cut-out foliage frame with a horseshoe and horse head."
+    },
+    {
+      "slug": "hebilla-ovalada-con-nombre",
+      "nombre": "Oval buckle with name",
+      "resumen": "Oval steel buckle with a raised name, Greek fret and foliage.",
+      "detalle": "Name in large letters in the center, Greek fret along the edge and engraved foliage."
+    },
+    {
+      "slug": "hebilla-ovalada-iniciales",
+      "nombre": "Oval buckle with initials",
+      "resumen": "Oval steel buckle with gold initials and Greek fret.",
+      "detalle": "Gold initials in the center surrounded by foliage and Greek fret."
+    },
+    {
+      "slug": "hebilla-rancho-con-caballos",
+      "nombre": "Ranch buckle with horses",
+      "resumen": "Oval steel buckle with a name, horses and a year engraved.",
+      "detalle": "Name, gold horses and year over an engraved background."
+    },
+    {
+      "slug": "hebilla-ovalada-calada-nombre",
+      "nombre": "Cut-out buckle with name",
+      "resumen": "Oval cut-out steel buckle with a name and gold horses.",
+      "detalle": "Cut-out background with the name in the center and horses on the sides."
+    },
+    {
+      "slug": "hebilla-con-apellido",
+      "nombre": "Buckle with last name",
+      "resumen": "Rectangular cut-out steel buckle with a last name across the top.",
+      "detalle": "Raised last name and cut-out foliage."
+    },
+    {
+      "slug": "hebilla-cuadrada-cordon",
+      "nombre": "Buckle with rope border",
+      "resumen": "Rectangular steel buckle with a rope border and numbers in the center.",
+      "detalle": "Rope-style border and raised numbers."
+    },
+    {
+      "slug": "hebilla-floral-calada",
+      "nombre": "Cut-out floral buckle",
+      "resumen": "Cut-out steel buckle with engraved roses and leaves.",
+      "detalle": "Rose design cut out and hand-engraved."
+    },
+    {
+      "slug": "hebilla-calada-follaje",
+      "nombre": "Cut-out foliage buckle",
+      "resumen": "Cut-out steel buckle with foliage.",
+      "detalle": "Cut-out design of leaves and flowers."
+    },
+    {
+      "slug": "hebilla-rectangular-grabada",
+      "nombre": "Engraved rectangular buckle",
+      "resumen": "Rectangular steel buckle with an engraved frame and center design.",
+      "detalle": "Engraved frame with a design in the center."
+    },
+    {
+      "slug": "juego-hebillas-con-apellido",
+      "nombre": "Buckle set with last name",
+      "resumen": "Set of cut-out steel buckles, one with a last name in gold.",
+      "detalle": "Matching buckles with cut-out flowers and a raised last name."
+    },
+    {
+      "slug": "hebilla-leon-en-proceso",
+      "nombre": "Buckle with engraved lion",
+      "resumen": "Round steel buckle with a hand-engraved lion.",
+      "detalle": "Photo of the piece in the workshop while the lion is being engraved."
+    },
+    {
+      "slug": "frenos-plateados-con-cadena",
+      "nombre": "Silver bit with chain",
+      "resumen": "Silver steel bit with engraved shanks and chain.",
+      "detalle": "Shanks engraved with Greek fret and foliage, with chain and rings."
+    },
+    {
+      "slug": "frenos-estrella-azul",
+      "nombre": "Bit with star",
+      "resumen": "Steel bit with a star in the center of the shanks and engraving.",
+      "detalle": "Large star and Greek fret engraved on the shanks."
+    },
+    {
+      "slug": "freno-dorado",
+      "nombre": "Gold bit",
+      "resumen": "Steel bit with a gold finish, engraved shanks and chain.",
+      "detalle": "Gold finish with engraving on the shanks."
+    },
+    {
+      "slug": "freno-negro-y-plata",
+      "nombre": "Black and silver bit",
+      "resumen": "Dark steel bit with shanks engraved in silver and chain.",
+      "detalle": "Curved shanks engraved in silver with chain."
+    },
+    {
+      "slug": "freno-estrella-inicial",
+      "nombre": "Bit with star and initial",
+      "resumen": "Steel bit with a star and initial, and a beaded border.",
+      "detalle": "Star with an initial in the center and a beaded border, shown in the workshop during finishing."
+    },
+    {
+      "slug": "estribos-plateados-grabados",
+      "nombre": "Engraved silver stirrups",
+      "resumen": "Pair of silver steel stirrups with Greek fret and engraving.",
+      "detalle": "Greek fret along the length and engraved detail in the center."
+    },
+    {
+      "slug": "llaveros-de-acero",
+      "nombre": "Steel keychains",
+      "resumen": "Hand-engraved steel keychains shaped like boots and spurs.",
+      "detalle": "Miniature boots and spurs with engraving, made with the same technique as our full-size pieces."
+    },
+    {
+      "slug": "adorno-espuela-y-silla",
+      "nombre": "Spur and saddle ornament",
+      "resumen": "Steel ornament with a miniature spur and saddle on an engraved base.",
+      "detalle": "Decorative piece with an engraved base and a bright finish."
+    },
+    {
+      "slug": "adorno-silla-miniatura",
+      "nombre": "Miniature saddle",
+      "resumen": "Miniature steel saddle on an engraved base.",
+      "detalle": "Decorative piece with a blue and silver engraved base."
+    },
+    {
+      "slug": "placa-grabada-troca",
+      "nombre": "Engraved plate",
+      "resumen": "Hand-engraved steel plate with a truck design and foliage.",
+      "detalle": "Truck design in the center surrounded by engraved foliage."
+    },
+    {
+      "slug": "volante-y-conchos",
+      "nombre": "Steel steering wheel and conchos",
+      "resumen": "Engraved steel steering wheel and set of conchos.",
+      "detalle": "Set of matching engraved pieces."
+    }
+  ]
+}

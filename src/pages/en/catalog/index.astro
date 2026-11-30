@@ -1,0 +1,64 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import { TEXTOS_EN } from '../../../i18n';
+import PageHero from '../../../components/PageHero.astro';
+
+const productos = (await getCollection('productos')).sort((a, b) => a.data.orden - b.data.orden);
+---
+<Base
+  lang="en"
+  alterno="/catalogo/"
+  titulo="Catalog"
+  descripcion="Catalog of hand-engraved steel-covered saddle trees, spurs, bits, belt buckles and stirrups, handmade in Mexico."
+>
+  <PageHero titulo="Catalog" texto="Every piece is handmade. Most of them can be customized with your name, initials or ranch brand." />
+
+  <section class="contenedor pt-8 pb-4">
+    <!-- Filtros: en celular se deslizan de lado -->
+    <div class="sin-scrollbar -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Filter by category">
+      <button class="filtro btn min-h-10 shrink-0 rounded-full px-4 py-2 text-sm" data-filtro="todos">All</button>
+      {TEXTOS_EN.categorias.map((c) => (
+        <button class="filtro btn min-h-10 shrink-0 rounded-full px-4 py-2 text-sm" data-filtro={c.id}>{c.nombre}</button>
+      ))}
+    </div>
+
+    <div id="grid" class="mt-6 grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
+      {productos.map((p) => <ProductCard producto={p} lang="en" />)}
+    </div>
+    <p id="vacio" class="mt-10 hidden text-center text-cuero-700">We'll add pieces to this category soon. Ask us on WhatsApp.</p>
+  </section>
+</Base>
+
+<script>
+  // Mismo filtro que el catálogo en español
+  const botones = document.querySelectorAll<HTMLButtonElement>('.filtro');
+  const tarjetas = document.querySelectorAll<HTMLElement>('.producto');
+  const vacio = document.getElementById('vacio')!;
+
+  function aplicar(filtro: string) {
+    let visibles = 0;
+    tarjetas.forEach((t) => {
+      const mostrar = filtro === 'todos' || t.dataset.categoria === filtro;
+      t.classList.toggle('hidden', !mostrar);
+      if (mostrar) visibles++;
+    });
+    vacio.classList.toggle('hidden', visibles > 0);
+    botones.forEach((b) => {
+      const activo = b.dataset.filtro === filtro;
+      b.classList.toggle('bg-cuero-700', activo);
+      b.classList.toggle('text-white', activo);
+      b.classList.toggle('bg-white', !activo);
+      b.classList.toggle('ring-1', !activo);
+      b.classList.toggle('ring-cuero-200', !activo);
+      b.setAttribute('aria-pressed', String(activo));
+    });
+    const url = new URL(location.href);
+    filtro === 'todos' ? url.searchParams.delete('categoria') : url.searchParams.set('categoria', filtro);
+    history.replaceState(null, '', url);
+  }
+
+  botones.forEach((b) => b.addEventListener('click', () => aplicar(b.dataset.filtro!)));
+  aplicar(new URLSearchParams(location.search).get('categoria') ?? 'todos');
+</script>

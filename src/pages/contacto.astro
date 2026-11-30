@@ -6,7 +6,7 @@ const faqs = SITE.preguntas;
 ---
 <Base titulo="Contacto" descripcion={`Contacta a ${SITE.nombre}: WhatsApp, teléfono, dirección y horario.`}>
   <section class="contenedor py-8 sm:py-12">
-    <h1 class="text-3xl font-bold sm:text-4xl">Contacto</h1>
+    <h1 class="text-4xl sm:text-5xl">Contacto</h1>
 
     <div class="mt-8 grid gap-8 md:grid-cols-2">
       <div class="space-y-5">
@@ -38,8 +38,8 @@ const faqs = SITE.preguntas;
   </section>
 
   <section class="contenedor max-w-3xl pb-8">
-    <h2 class="text-2xl font-bold sm:text-3xl">Preguntas frecuentes</h2>
-    <div class="mt-6 divide-y divide-cuero-200 rounded-xl bg-white shadow-sm ring-1 ring-cuero-100">
+    <h2 class="text-3xl sm:text-4xl">Preguntas frecuentes</h2>
+    <div class="mt-6 divide-y divide-cuero-200 rounded-[22px] bg-white ring-1 ring-cuero-200">
       {faqs.map((f) => (
         <details class="group p-5">
           <summary class="flex cursor-pointer list-none items-center justify-between font-semibold">

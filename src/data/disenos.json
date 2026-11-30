@@ -1,0 +1,120 @@
+{
+  "disenos": [
+    {
+      "slug": "calendario-azteca",
+      "nombre": "Calendario Azteca",
+      "titulo": "Fustes y piezas con el Calendario Azteca grabado a mano",
+      "descripcion": "Fustes forrados en acero con el Calendario Azteca grabado a mano, en acabado plateado, cromado o claro. Cotiza el tuyo por WhatsApp.",
+      "intro": [
+        "Grabamos el Calendario Azteca a mano, con buril, directo sobre el acero. Es uno de los diseños que más nos piden para la cabeza del fuste.",
+        "Se puede combinar con tu nombre, tus iniciales o grecas en la teja, y lo terminamos en plateado, cromado o claro."
+      ],
+      "preguntas": [
+        {
+          "p": "¿Se puede poner el Calendario Azteca en otras piezas?",
+          "r": "Sí. Además de fustes, lo podemos grabar en hebillas y otras piezas. Pregúntanos por WhatsApp."
+        },
+        {
+          "p": "¿Se puede combinar con mi nombre?",
+          "r": "Sí. El nombre o las iniciales pueden ir en el borde de la cabeza o en la teja."
+        }
+      ],
+      "whatsapp": "Hola, quiero cotizar una pieza con el Calendario Azteca.",
+      "productos": [
+        "fuste-calendario-azteca-plateado",
+        "fuste-calendario-azteca-cromado",
+        "fuste-calendario-azteca-blanco"
+      ]
+    },
+    {
+      "slug": "escudo-nacional",
+      "nombre": "Escudo Nacional",
+      "titulo": "Fustes con el Escudo Nacional grabado a mano",
+      "descripcion": "Fustes forrados en acero con el águila del Escudo Nacional grabada a mano en la cabeza y el cuello. Cotiza el tuyo por WhatsApp.",
+      "intro": [
+        "Grabamos el águila del Escudo Nacional a mano sobre el acero, en la cabeza y el cuello del fuste.",
+        "Queda muy bien en negro con grabado en plata, y se puede acompañar con follaje y grecas en toda la pieza."
+      ],
+      "preguntas": [
+        {
+          "p": "¿En qué acabados se hace?",
+          "r": "Lo hemos hecho en negro con grabado en plata. Pregúntanos por otros acabados."
+        },
+        {
+          "p": "¿Se puede agregar mi nombre?",
+          "r": "Sí. Tu nombre o tus iniciales pueden ir en la teja o en el borde de la cabeza."
+        }
+      ],
+      "whatsapp": "Hola, quiero cotizar una pieza con el Escudo Nacional.",
+      "productos": [
+        "fuste-escudo-nacional"
+      ]
+    },
+    {
+      "slug": "con-nombre",
+      "nombre": "Con tu nombre o iniciales",
+      "titulo": "Piezas de acero con tu nombre o iniciales grabados a mano",
+      "descripcion": "Fustes, espuelas, hebillas y frenos de acero con tu nombre, apellido o iniciales grabados a mano. Cotiza tu pieza personalizada por WhatsApp.",
+      "intro": [
+        "Grabamos tu nombre, tu apellido o tus iniciales en fustes, espuelas, hebillas y frenos de acero.",
+        "Puede ir grabado, en relieve o calado, en letra de molde o cursiva, y lo combinamos con follaje, grecas o el diseño que quieras."
+      ],
+      "preguntas": [
+        {
+          "p": "¿Qué tipo de letra puedo elegir?",
+          "r": "De molde o cursiva. Si tienes un tipo de letra en mente, mándanos una foto de referencia."
+        },
+        {
+          "p": "¿Dónde va el nombre?",
+          "r": "Depende de la pieza: en la cabeza o la teja del fuste, en la pierna de la espuela o al centro de la hebilla."
+        }
+      ],
+      "whatsapp": "Hola, quiero cotizar una pieza con mi nombre.",
+      "productos": [
+        "fuste-dorado-con-nombre",
+        "fuste-dorado-nombre-en-letra-cursiva",
+        "fuste-plateado-jo",
+        "fuste-plateado-con-apellido",
+        "fuste-blanco-y-negro-con-nombre",
+        "fuste-dorado-inicial-r",
+        "piezas-con-inicial-s",
+        "espuelas-doradas-con-nombre",
+        "espuelas-doradas-con-nombre-ii",
+        "espuelas-con-nombre-plateadas",
+        "espuelas-con-nombre-y-greca",
+        "hebilla-ovalada-con-nombre",
+        "hebilla-ovalada-iniciales",
+        "hebilla-con-apellido",
+        "juego-hebillas-con-apellido",
+        "freno-estrella-inicial"
+      ]
+    },
+    {
+      "slug": "fierro-de-rancho",
+      "nombre": "Fierro o nombre del rancho",
+      "titulo": "Piezas de acero con el fierro o el nombre de tu rancho",
+      "descripcion": "Fustes, espuelas y hebillas de acero con el fierro de herrar o el nombre de tu rancho grabados a mano. Cotiza por WhatsApp.",
+      "intro": [
+        "Grabamos el fierro de herrar o el nombre de tu rancho en fustes, espuelas y hebillas de acero.",
+        "Mándanos una foto o un dibujo de tu fierro y lo pasamos al acero tal cual, grabado a mano."
+      ],
+      "preguntas": [
+        {
+          "p": "¿Qué necesito para que graben mi fierro?",
+          "r": "Una foto o un dibujo claro del fierro. Con eso lo trazamos y lo grabamos sobre la pieza."
+        },
+        {
+          "p": "¿Puede ir junto con el nombre del rancho?",
+          "r": "Sí. El fierro y el nombre del rancho pueden ir juntos en la misma pieza."
+        }
+      ],
+      "whatsapp": "Hola, quiero cotizar una pieza con el fierro de mi rancho.",
+      "productos": [
+        "fuste-dorado-rancho-los-dos-potros",
+        "espuelas-plateadas-fierro",
+        "hebilla-rancho-con-caballos",
+        "hebilla-ovalada-calada-nombre"
+      ]
+    }
+  ]
+}

@@ -2,22 +2,22 @@
 import { SITE, waLink } from '../config';
 
 interface Props {
-  compacto?: boolean; // versión corta para la página de pedidos
+  compacto?: boolean; // versión corta para la página de pedidos y categorías
 }
 const { compacto = false } = Astro.props;
 
 const pasos = SITE.comoPedir; // se editan en el panel: Configuración → Datos del sitio
 ---
-<section class:list={[!compacto && 'bg-white py-12 sm:py-16']}>
+<section class:list={['aparecer', !compacto && 'py-16 sm:py-24']}>
   <div class:list={[!compacto && 'contenedor']}>
-    <h2 class:list={['font-bold', compacto ? 'text-xl' : 'text-2xl sm:text-3xl']}>¿Cómo pedir?</h2>
-    <ol class:list={['mt-6 grid gap-4', compacto ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-4']}>
+    <h2 class:list={[compacto ? 'text-2xl' : 'text-4xl sm:text-5xl']}>¿Cómo pedir?</h2>
+    <ol class:list={['mt-8 grid gap-3 sm:gap-4', compacto ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-4']}>
       {pasos.map((p, i) => (
-        <li class:list={['flex gap-4 rounded-xl p-5 ring-1 ring-cuero-100', compacto ? 'bg-white shadow-sm' : 'bg-cuero-50']}>
-          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cuero-700 font-bold text-white">{i + 1}</span>
+        <li class:list={['flex flex-col justify-between gap-6 rounded-[22px] bg-cuero-900 p-6 text-cuero-50', !compacto && 'min-h-52']}>
+          <span class="font-display text-4xl font-light text-cobre">{String(i + 1).padStart(2, '0')}</span>
           <div>
-            <h3 class="font-bold">{p.titulo}</h3>
-            <p class="mt-1 text-sm text-cuero-700">{p.texto}</p>
+            <h3 class="text-lg font-medium">{p.titulo}</h3>
+            <p class="mt-1 text-sm leading-relaxed text-humo">{p.texto}</p>
           </div>
         </li>
       ))}
@@ -25,7 +25,7 @@ const pasos = SITE.comoPedir; // se editan en el panel: Configuración → Datos
     {!compacto && (
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
         <a href={waLink('Hola, quiero cotizar una pieza.')} target="_blank" rel="noopener" class="btn btn-whatsapp">Empezar por WhatsApp</a>
-        <a href="/pedidos/" class="btn btn-borde">Llenar formulario</a>
+        <a href="/pedidos/" class="btn-flecha">Llenar formulario <span class="circulo" aria-hidden="true">→</span></a>
       </div>
     )}
   </div>

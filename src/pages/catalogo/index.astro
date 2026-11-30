@@ -3,14 +3,22 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import { CATEGORIAS } from '../../config';
+import { DISENOS } from '../../data/disenos';
+import PageHero from '../../components/PageHero.astro';
 
 const productos = (await getCollection('productos')).sort((a, b) => a.data.orden - b.data.orden);
 ---
-<Base titulo="Catálogo" descripcion="Catálogo de fustes forrados en acero, espuelas, frenos, hebillas y estribos artesanales.">
-  <section class="contenedor py-8 sm:py-12">
-    <h1 class="text-3xl font-bold sm:text-4xl">Catálogo</h1>
-    <p class="mt-2 text-cuero-700">Todas las piezas se hacen a mano. Muchas se pueden personalizar.</p>
+<Base alterno="/en/catalog/" titulo="Catálogo" descripcion="Catálogo de fustes forrados en acero, espuelas, frenos, hebillas y estribos artesanales.">
+  <PageHero titulo="Catálogo" texto="Todas las piezas se hacen a mano. Toca el botón verde de cualquier pieza para preguntar por ella en WhatsApp.">
+    <p class="mt-8 text-sm text-humo">
+      <span class="font-semibold text-cuero-50">Diseños populares:</span>
+      {DISENOS.map((d, i) => (
+        <>{i > 0 && ' · '}<a href={`/disenos/${d.slug}/`} class="underline hover:text-cobre">{d.nombre}</a></>
+      ))}
+    </p>
+  </PageHero>
 
+  <section class="contenedor pt-8 pb-4">
     <!-- Filtros: en celular se deslizan de lado -->
     <div class="sin-scrollbar -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Filtrar por categoría">
       <button class="filtro btn min-h-10 shrink-0 rounded-full px-4 py-2 text-sm" data-filtro="todos">Todos</button>
