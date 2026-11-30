@@ -407,6 +407,264 @@
       "nombre": "Steel steering wheel and conchos",
       "resumen": "Engraved steel steering wheel and set of conchos.",
       "detalle": "Set of matching engraved pieces."
+    },
+    {
+      "slug": "espuelas-plateadas-nombre-dorado",
+      "nombre": "Silver spurs with gold name",
+      "resumen": "Silver steel spurs with a gold name in the center of the shank and herringbone engraving.",
+      "detalle": "Wide shank with the name in gold, herringbone engraving on the sides and a gear-style rowel."
+    },
+    {
+      "slug": "freno-con-conchos-dorados",
+      "nombre": "Bit with gold conchos",
+      "resumen": "Steel bit with gold conchos in the center and shanks trimmed with gold beads.",
+      "detalle": "Curved shanks with a row of gold beads and a large gold concho in the center."
+    },
+    {
+      "slug": "fuste-plateado-calado-ecuestre",
+      "nombre": "Silver cut-out saddle tree with equestrian figure",
+      "resumen": "Silver steel-covered saddle tree with cut-out foliage across the whole piece and an equestrian figure on the horn cap.",
+      "detalle": "Foliage cut out by hand on the horn cap, neck and cantle, with an equestrian figure in the center of the horn cap. Bright silver finish."
+    },
+    {
+      "slug": "fuste-plateado-teja-calada",
+      "nombre": "Silver saddle tree with cut-out cantle",
+      "resumen": "Silver steel-covered saddle tree with a cantle cut out in foliage.",
+      "detalle": "Cantle cut out with fine foliage and a rope border, with a silver finish."
+    },
+    {
+      "slug": "fuste-plateado-calado-con-figura",
+      "nombre": "Silver cut-out saddle tree with figure",
+      "resumen": "Silver steel-covered saddle tree with cut-out foliage and an engraved figure on the horn cap.",
+      "detalle": "Horn cap with an engraved figure in the center surrounded by cut-out foliage, with a matching cut-out neck."
+    },
+    {
+      "slug": "hebilla-herradura-e-inicial",
+      "nombre": "Buckle with horseshoe and initial",
+      "resumen": "Oval steel buckle with a horseshoe, initial and name engraved on a black background.",
+      "detalle": "Gold horseshoe with the initial in the center, foliage around it and a name along the edge."
+    },
+    {
+      "slug": "hebilla-ovalada-nombre-y-herradura",
+      "nombre": "Oval buckle with name and horseshoe",
+      "resumen": "Oval steel buckle with a name on top, a horseshoe in the center and gold foliage.",
+      "detalle": "Name across the top, a gold horseshoe in the center and cut-out foliage on a black background."
+    },
+    {
+      "slug": "hebilla-iniciales-cabeza-de-toro",
+      "nombre": "Buckle with initials and bull head",
+      "resumen": "Rectangular steel buckle with initials, a bull head and red stones.",
+      "detalle": "Bull head in the center between two initials, framed by flowers with red stones in the corners."
+    },
+    {
+      "slug": "hebilla-ovalada-dorada-con-nombre",
+      "nombre": "Gold oval buckle with name",
+      "resumen": "Oval steel buckle with gold engraving and a name along the edge.",
+      "detalle": "Gold foliage and initial on a black background, with the name engraved along the edge."
+    },
+    {
+      "slug": "hebilla-cabeza-de-caballo",
+      "nombre": "Horse head buckle",
+      "resumen": "Cut-out steel buckle with a horse head in the center and flowers on the sides.",
+      "detalle": "Finely engraved horse head between cut-out flowers."
+    },
+    {
+      "slug": "hebilla-nombre-cruz-y-caballo",
+      "nombre": "Buckle with name, cross and horse",
+      "resumen": "Rectangular steel buckle with a name, a cross and a horse in gold, and Greek fret.",
+      "detalle": "Name across the top, a gold scene with a cross and a horse in the center and Greek fret on the frame."
+    },
+    {
+      "slug": "hebilla-calada-con-aguila",
+      "nombre": "Cut-out buckle with eagle",
+      "resumen": "Cut-out steel buckle with the eagle of the Mexican Coat of Arms in the center.",
+      "detalle": "Eagle engraved in the center of a black and silver cut-out frame."
+    },
+    {
+      "slug": "hebilla-con-fierro-de-rancho",
+      "nombre": "Buckle with ranch brand",
+      "resumen": "Steel buckle with the ranch brand in the center and engraved foliage.",
+      "detalle": "Ranch brand in the center of a round frame with engraved foliage and details."
+    },
+    {
+      "slug": "hebilla-apellido-y-flores",
+      "nombre": "Buckle with last name and flowers",
+      "resumen": "Rectangular steel buckle with a gold last name, cut-out foliage and flowers.",
+      "detalle": "Gold last name on top, cut-out foliage in the center with two flowers and a herringbone frame."
+    },
+    {
+      "slug": "hebilla-nombre-y-apellido",
+      "nombre": "Buckle with first and last name",
+      "resumen": "Rectangular steel buckle with a gold first and last name and cut-out foliage.",
+      "detalle": "Last name on top and first name below in gold, with cut-out foliage and flowers in the center."
+    },
+    {
+      "slug": "hebilla-apellido-herradura-caballo",
+      "nombre": "Buckle with last name, horseshoe and horse",
+      "resumen": "Cut-out steel buckle with a last name, a horseshoe and a horse head.",
+      "detalle": "Last name across the top, a horseshoe and horse head in the center among cut-out foliage."
+    },
+    {
+      "slug": "hebilla-cuadrada-iniciales-doradas",
+      "nombre": "Square buckle with gold initials",
+      "resumen": "Square steel buckle with gold initials and a herringbone-engraved frame.",
+      "detalle": "Large gold initials over cut-out foliage, with a herringbone-engraved frame."
+    },
+    {
+      "slug": "estribos-plateados-con-argollas",
+      "nombre": "Silver stirrups with rings",
+      "resumen": "Pair of silver steel stirrups with medallions and Greek fret, with matching rings.",
+      "detalle": "Greek fret along the length, medallions in the center and matching engraved rings."
+    },
+    {
+      "slug": "estribos-plateados-con-medallon",
+      "nombre": "Silver stirrups with medallion",
+      "resumen": "Pair of silver steel stirrups with a medallion in the center and Greek fret.",
+      "detalle": "Engraved medallion in the center and Greek fret along the edges, with a silver finish."
+    },
+    {
+      "slug": "estribos-plateados-con-inicial",
+      "nombre": "Silver stirrups with initial",
+      "resumen": "Pair of silver steel stirrups with an initial in the center and engraved foliage.",
+      "detalle": "Initial inside a medallion in the center, with foliage and Greek fret engraved along the length."
+    },
+    {
+      "slug": "estribos-negros-con-conchos",
+      "nombre": "Black stirrups with conchos",
+      "resumen": "Pair of steel stirrups with a black background, silver engraving and conchos.",
+      "detalle": "Silver engraving on a black background with conchos along the piece."
+    },
+    {
+      "slug": "juego-estribos-y-conchos-plateados",
+      "nombre": "Silver stirrup and concho set",
+      "resumen": "Set of silver steel stirrups with matching rings and engraved conchos.",
+      "detalle": "Stirrups with engraved foliage, matching rings and conchos, all with a silver finish."
+    },
+    {
+      "slug": "estribos-plateados-florales",
+      "nombre": "Silver floral stirrups",
+      "resumen": "Pair of silver steel stirrups with a floral medallion and engraved foliage.",
+      "detalle": "Floral medallion in the center, engraved foliage and Greek fret along the edges."
+    },
+    {
+      "slug": "juego-estribos-argollas-de-cordon",
+      "nombre": "Stirrup set with rope rings",
+      "resumen": "Set of steel stirrups with rope-style rings and matching conchos.",
+      "detalle": "Engraved stirrups with twisted rope-style rings and matching conchos."
+    },
+    {
+      "slug": "juego-estribos-conchos-y-argollas",
+      "nombre": "Stirrup, concho and ring set",
+      "resumen": "Set of silver steel stirrups with matching conchos and rings.",
+      "detalle": "Stirrups with conchos, rings and matching loose conchos, with a silver finish."
+    },
+    {
+      "slug": "estribos-negros-florales",
+      "nombre": "Black floral stirrups",
+      "resumen": "Pair of steel stirrups with a black background and flowers engraved in silver.",
+      "detalle": "Flowers and foliage engraved in silver on a black background."
+    },
+    {
+      "slug": "juego-estribos-negros-conchos-flor",
+      "nombre": "Black stirrup set with flower conchos",
+      "resumen": "Set of black and silver steel stirrups with flower-shaped conchos.",
+      "detalle": "Stirrups, rings and matching flower conchos, engraved in silver on black."
+    },
+    {
+      "slug": "estribos-plateados-con-grecas",
+      "nombre": "Silver stirrups with Greek fret",
+      "resumen": "Pair of silver steel stirrups with Greek fret and medallions.",
+      "detalle": "Greek fret along the edges and engraved medallions along the piece."
+    },
+    {
+      "slug": "estribos-negros-con-aguila",
+      "nombre": "Black stirrups with eagle",
+      "resumen": "Pair of steel stirrups with a black background and the eagle of the Mexican Coat of Arms in a medallion.",
+      "detalle": "Medallion with the eagle in the center, foliage engraved in silver and a flower at the bottom."
+    },
+    {
+      "slug": "estribos-plateados-con-flores",
+      "nombre": "Silver stirrups with flowers",
+      "resumen": "Pair of silver steel stirrups with engraved flowers and foliage.",
+      "detalle": "Flowers and foliage hand-engraved across the whole piece."
+    },
+    {
+      "slug": "estribos-plateados-floral-calado",
+      "nombre": "Silver stirrups with cut-out foliage",
+      "resumen": "Pair of silver steel stirrups with cut-out foliage and a medallion on top.",
+      "detalle": "Cut-out and engraved foliage along the length, with a medallion at the top."
+    },
+    {
+      "slug": "estribos-grecas-y-medallon",
+      "nombre": "Stirrups with Greek fret and medallion",
+      "resumen": "Pair of silver steel stirrups with Greek fret, foliage and a medallion in the center.",
+      "detalle": "Greek fret on the frame, engraved foliage and a medallion with Greek fret in the center."
+    },
+    {
+      "slug": "estribos-con-medallon-de-flor",
+      "nombre": "Stirrups with flower medallion",
+      "resumen": "Pair of silver steel stirrups with a flower medallion and engraved foliage.",
+      "detalle": "Medallion with a flower in the center, engraved foliage and Greek fret on the frame."
+    },
+    {
+      "slug": "juego-completo-de-herrajes",
+      "nombre": "Complete hardware set",
+      "resumen": "Set of silver steel stirrups, rings and conchos, all matching.",
+      "detalle": "Stirrups, round rings and flower conchos, all with the same engraving and silver finish."
+    },
+    {
+      "slug": "juego-estribos-hebillas-y-conchos",
+      "nombre": "Stirrup, buckle and concho set",
+      "resumen": "Set of steel stirrups with matching buckles and flower conchos.",
+      "detalle": "Stirrups with matching rectangular buckles and flower conchos, with a silver finish."
+    },
+    {
+      "slug": "estribos-negro-y-dorado",
+      "nombre": "Black and gold stirrups",
+      "resumen": "Pair of steel stirrups with a black background, gold engraving and a rosette in the center.",
+      "detalle": "Gold spiral engraving on a black background, with an engraved rosette in the center."
+    },
+    {
+      "slug": "juego-estribos-plateados-y-conchos",
+      "nombre": "Silver stirrup and concho set",
+      "resumen": "Set of silver steel stirrups with oval rings and flower conchos.",
+      "detalle": "Stirrups with conchos, oval rings and matching flower conchos."
+    },
+    {
+      "slug": "estribos-negros-flores-y-follaje",
+      "nombre": "Black stirrups with flowers and foliage",
+      "resumen": "Pair of steel stirrups with a black background and flowers and foliage engraved in silver.",
+      "detalle": "Flowers and spirals engraved in silver on a black background across the whole piece."
+    },
+    {
+      "slug": "estribos-negros-con-roseta",
+      "nombre": "Black stirrups with rosette",
+      "resumen": "Pair of steel stirrups with a black background, silver foliage and a rosette in the center.",
+      "detalle": "Foliage engraved in silver on black, with a rosette in the center and conchos along the piece."
+    },
+    {
+      "slug": "juego-de-conchos-plateados",
+      "nombre": "Silver concho set",
+      "resumen": "Set of engraved silver steel conchos.",
+      "detalle": "Engraved conchos with a bright silver finish, made as a set."
+    },
+    {
+      "slug": "juego-conchos-con-aguila",
+      "nombre": "Concho set with eagle",
+      "resumen": "Set of steel conchos with the eagle of the Mexican Coat of Arms and a matching buckle.",
+      "detalle": "Conchos with the eagle engraved in silver on black, edge conchos and a matching buckle."
+    },
+    {
+      "slug": "juego-de-piezas-con-iniciales-y-apellido",
+      "nombre": "Piece set with initials and last name",
+      "resumen": "Set of engraved steel pieces with initials, a last name, horseshoes and a horse.",
+      "detalle": "Medallion with a horse in the center, horseshoes with initials and an engraved last name, all matching."
+    },
+    {
+      "slug": "mango-grabado-negro-y-plata",
+      "nombre": "Black and silver engraved handle",
+      "resumen": "Cylindrical steel piece with a black background and foliage engraved in silver.",
+      "detalle": "Foliage engraved in silver on a black background all around the piece."
     }
   ]
 }

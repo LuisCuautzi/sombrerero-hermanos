@@ -2,6 +2,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import ProductCard from '../../../components/ProductCard.astro';
+import Visor from '../../../components/Visor.astro';
 import { waLink } from '../../../config';
 import { UI, nombreCategoria, textosProducto } from '../../../i18n';
 
@@ -45,7 +46,7 @@ const schema = {
       <div>
         <div id="galeria" class="sin-scrollbar flex snap-x snap-mandatory overflow-x-auto rounded-[22px] bg-cuero-900">
           {imagenes.map((src, i) => (
-            <img src={src} alt={`${nombre} - photo ${i + 1}`} loading={i === 0 ? 'eager' : 'lazy'} width="800" height="800" class="aspect-square w-full shrink-0 snap-center object-contain" />
+            <button class="visor-abrir w-full shrink-0 snap-center cursor-zoom-in" data-i={i} aria-label={`Enlarge photo ${i + 1}`}><img src={src} alt={`${nombre} - photo ${i + 1}`} loading={i === 0 ? 'eager' : 'lazy'} width="800" height="800" class="aspect-square w-full object-contain" /></button>
           ))}
         </div>
         {imagenes.length > 1 && (
@@ -58,7 +59,7 @@ const schema = {
           </div>
         )}
         {video && (
-          <video class="mt-4 w-full rounded-[22px] bg-black" src={video} controls playsinline preload="metadata" poster={imagenes[0]}></video>
+          <video class="mt-4 aspect-square w-full rounded-[22px] bg-black object-contain" src={video} controls playsinline preload="metadata" poster={imagenes[0]}></video>
         )}
       </div>
 
@@ -93,6 +94,8 @@ const schema = {
       </section>
     )}
   </div>
+
+  <Visor imagenes={imagenes} nombre={nombre} lang="en" />
 </Base>
 
 <script>

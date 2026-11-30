@@ -1,0 +1,114 @@
+---
+// Visor de fotos a pantalla completa con zoom.
+// Se abre desde cualquier botón con la clase "visor-abrir" y data-i="<número de foto>".
+interface Props {
+  imagenes: string[];
+  nombre: string;
+  lang?: 'es' | 'en';
+}
+const { imagenes, nombre, lang = 'es' } = Astro.props;
+const t =
+  lang === 'en'
+    ? { cerrar: 'Close', ant: 'Previous photo', sig: 'Next photo', ayuda: 'Click the photo to zoom in' }
+    : { cerrar: 'Cerrar', ant: 'Foto anterior', sig: 'Foto siguiente', ayuda: 'Toca la foto para acercar' };
+---
+<dialog
+  id="visor"
+  class="m-0 h-dvh max-h-none w-screen max-w-none bg-cuero-900 p-0 text-cuero-50 backdrop:bg-black/80"
+  aria-label={nombre}
+>
+  <div class="flex h-full flex-col">
+    <div class="flex items-center justify-between gap-3 p-3 sm:p-4">
+      <span id="visor-contador" class="rounded-full bg-cuero-700 px-3 py-1.5 text-sm">1 / {imagenes.length}</span>
+      <span class="hidden text-sm text-humo sm:block">{t.ayuda}</span>
+      <button id="visor-cerrar" class="flex h-11 w-11 items-center justify-center rounded-full bg-cuero-50 text-cuero-900" aria-label={t.cerrar}>
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </div>
+
+    <div id="visor-marco" class="relative flex-1 cursor-zoom-in overflow-hidden">
+      <img
+        id="visor-img"
+        src={imagenes[0]}
+        alt={nombre}
+        class="absolute inset-0 h-full w-full object-contain transition-transform duration-200 select-none"
+        draggable="false"
+      />
+    </div>
+
+    {imagenes.length > 1 && (
+      <div class="flex items-center justify-center gap-3 p-3 sm:p-4">
+        <button id="visor-ant" class="flex h-11 w-11 items-center justify-center rounded-full border border-cuero-700 hover:bg-cuero-700" aria-label={t.ant}>←</button>
+        <button id="visor-sig" class="flex h-11 w-11 items-center justify-center rounded-full bg-cuero-50 text-cuero-900" aria-label={t.sig}>→</button>
+      </div>
+    )}
+  </div>
+</dialog>
+
+<script define:vars={{ imagenes }}>
+  const visor = document.getElementById('visor');
+  const img = document.getElementById('visor-img');
+  const marco = document.getElementById('visor-marco');
+  const contador = document.getElementById('visor-contador');
+  const ZOOM = 2.5;
+  let actual = 0;
+  let zoom = false;
+
+  function quitarZoom() {
+    zoom = false;
+    img.style.transform = '';
+    img.style.transformOrigin = '';
+    marco.classList.replace('cursor-zoom-out', 'cursor-zoom-in');
+  }
+
+  function mostrar(i) {
+    actual = (i + imagenes.length) % imagenes.length;
+    img.src = imagenes[actual];
+    contador.textContent = `${actual + 1} / ${imagenes.length}`;
+    quitarZoom();
+  }
+
+  // El zoom sigue al dedo o al mouse
+  function origen(e) {
+    const r = marco.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width) * 100;
+    const y = ((e.clientY - r.top) / r.height) * 100;
+    img.style.transformOrigin = `${x}% ${y}%`;
+  }
+
+  marco.addEventListener('click', (e) => {
+    if (zoom) return quitarZoom();
+    zoom = true;
+    origen(e);
+    img.style.transform = `scale(${ZOOM})`;
+    marco.classList.replace('cursor-zoom-in', 'cursor-zoom-out');
+  });
+  marco.addEventListener('pointermove', (e) => { if (zoom) origen(e); });
+
+  // Abrir desde la galería
+  document.querySelectorAll('.visor-abrir').forEach((b) => {
+    b.addEventListener('click', () => {
+      mostrar(Number(b.dataset.i));
+      visor.showModal();
+    });
+  });
+
+  document.getElementById('visor-cerrar').addEventListener('click', () => visor.close());
+  document.getElementById('visor-ant')?.addEventListener('click', () => mostrar(actual - 1));
+  document.getElementById('visor-sig')?.addEventListener('click', () => mostrar(actual + 1));
+  visor.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') mostrar(actual - 1);
+    if (e.key === 'ArrowRight') mostrar(actual + 1);
+  });
+  visor.addEventListener('close', quitarZoom);
+
+  // En celular: deslizar a los lados cambia de foto (sin zoom)
+  let inicioX = null;
+  marco.addEventListener('touchstart', (e) => { inicioX = e.touches[0].clientX; }, { passive: true });
+  marco.addEventListener('touchend', (e) => {
+    if (zoom || inicioX === null) return;
+    const dx = e.changedTouches[0].clientX - inicioX;
+    if (Math.abs(dx) > 50) mostrar(actual + (dx < 0 ? 1 : -1));
+    inicioX = null;
+  });
+</script>

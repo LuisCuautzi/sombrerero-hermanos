@@ -47,7 +47,10 @@
       ],
       "whatsapp": "Hola, quiero cotizar una pieza con el Escudo Nacional.",
       "productos": [
-        "fuste-escudo-nacional"
+        "fuste-escudo-nacional",
+        "hebilla-calada-con-aguila",
+        "estribos-negros-con-aguila",
+        "juego-conchos-con-aguila"
       ]
     },
     {
@@ -86,7 +89,19 @@
         "hebilla-ovalada-iniciales",
         "hebilla-con-apellido",
         "juego-hebillas-con-apellido",
-        "freno-estrella-inicial"
+        "freno-estrella-inicial",
+        "espuelas-plateadas-nombre-dorado",
+        "hebilla-herradura-e-inicial",
+        "hebilla-ovalada-nombre-y-herradura",
+        "hebilla-iniciales-cabeza-de-toro",
+        "hebilla-ovalada-dorada-con-nombre",
+        "hebilla-nombre-cruz-y-caballo",
+        "hebilla-apellido-y-flores",
+        "hebilla-nombre-y-apellido",
+        "hebilla-apellido-herradura-caballo",
+        "hebilla-cuadrada-iniciales-doradas",
+        "estribos-plateados-con-inicial",
+        "juego-de-piezas-con-iniciales-y-apellido"
       ]
     },
     {
@@ -113,7 +128,8 @@
         "fuste-dorado-rancho-los-dos-potros",
         "espuelas-plateadas-fierro",
         "hebilla-rancho-con-caballos",
-        "hebilla-ovalada-calada-nombre"
+        "hebilla-ovalada-calada-nombre",
+        "hebilla-con-fierro-de-rancho"
       ]
     }
   ]
